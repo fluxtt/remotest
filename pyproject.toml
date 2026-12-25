@@ -1,0 +1,23 @@
+[project]
+name = "remotest"
+version = "0.1.0"
+description = "Find the point that is furthest from any road, inside any region you draw on a map."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=1.2.1",
+    "numpy>=2.5.5",
+    "shapely>=2.2.0",
+]
+
+[project.scripts]
+remotest = "remotest:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
