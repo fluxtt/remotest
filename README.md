@@ -23,18 +23,20 @@ Put map data in `data/`. Git ignores it. Put tests in `tests/`, for example `tes
 ### 0. Set up
 
 - [x] Folder, Git and uv
-- [ ] Run `uv sync` on your PC
+- [x] Run `uv sync` on your PC
 
 **Test**
-- [ ] `uv run remotest` prints a message
+
+- [x] `uv run remotest` prints a message
 
 ### 1. Load the roads
 
-- [ ] Download [OS Open Roads](https://www.ordnancesurvey.co.uk/products/os-open-roads) as a GeoPackage and put it in `data/`
-- [ ] Write a function that loads only the roads inside a given box. Look at the `bbox` and `layer` arguments of `geopandas.read_file`. The layer is `road_link`
-- [ ] Plot the roads near your village
+- [x] Download [OS Open Roads](https://www.ordnancesurvey.co.uk/products/os-open-roads) as a GeoPackage and put it in `data/`
+- [x] Write a function that loads only the roads inside a given box. Look at the `bbox` and `layer` arguments of `geopandas.read_file`. The layer is `road_link`
+- [x] Plot the roads near your village
 
 **Tests**
+
 - [ ] The coordinate system is EPSG:27700
 - [ ] The length of each road shape is close to its `length` value in the data
 - [ ] The plot looks like the real map
@@ -45,6 +47,7 @@ Put map data in `data/`. Git ignores it. Put tests in `tests/`, for example `tes
 - [ ] Use a spatial index, so that it does not check every road. Look at `shapely.STRtree.query_nearest`
 
 **Tests**
+
 - [ ] One straight road along x = 0: the point (300, 50) gives 300
 - [ ] A point on a road gives 0
 - [ ] For 100 random points, the index gives the same answers as a slow check of every road
@@ -56,6 +59,7 @@ Put map data in `data/`. Git ignores it. Put tests in `tests/`, for example `tes
 - [ ] If the answer is larger than the margin, make the margin larger and try again. A road that you did not load could be nearer
 
 **Tests**
+
 - [ ] Roads on all four sides of a 1000 m square: the answer is (500, 500), at 500 m
 - [ ] Roads on all four sides of a 4000 m by 2000 m box: the distance is 1000 m
 - [ ] Box from x = 0 to x = 1000, with long roads at x = -5000 and x = 1100: the answer is on the edge x = 0, at 1100 m. This fails if you forget the roads outside
@@ -70,6 +74,7 @@ A grid can miss the best point. With 100 m spacing, the true distance can be up 
 - [ ] Stop when no cell can improve the answer by more than 1 m
 
 **Tests**
+
 - [ ] It passes all the tests from step 3, to within 1 m
 - [ ] It is never more than 1 m worse than a fine grid, on 20 sets of random roads
 - [ ] It measures far fewer points than a 1 m grid
@@ -81,6 +86,7 @@ A grid can miss the best point. With 100 m spacing, the true distance can be up 
 - [ ] Run it for all of Devon
 
 **Tests**
+
 - [ ] For an L-shaped region, the answer is inside the L
 - [ ] For a region that is half sea, the answer is on land
 - [ ] A region with no land gives a clear message, not a crash
@@ -96,6 +102,7 @@ A grid can miss the best point. With 100 m spacing, the true distance can be up 
 - [ ] Credit OpenStreetMap and Ordnance Survey on the map
 
 **Tests**
+
 - [ ] A point converted to EPSG:4326 and back moves less than 1 m
 - [ ] A small box around your village gives an answer that looks right
 - [ ] The same Dartmoor box gives the same answer in the web page and in Python
@@ -108,6 +115,7 @@ A grid can miss the best point. With 100 m spacing, the true distance can be up 
 - [ ] Show how the answer moves when you change the option
 
 **Tests**
+
 - [ ] When you add more types of road, the distance never gets larger
 - [ ] With "public roads only", the answer is close to the one from step 5
 
@@ -119,6 +127,7 @@ A grid can miss the best point. With 100 m spacing, the true distance can be up 
 - [ ] Do all of Great Britain with 10 m cells. This is more than 2 billion cells, so you cannot hold it all in memory in the simple way
 
 **Tests**
+
 - [ ] One core and all cores give the same map
 - [ ] There are no visible lines where the tiles meet
 - [ ] The highest point on the Devon map agrees with step 5, to within one cell
